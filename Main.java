@@ -100,9 +100,7 @@ public class Main {
 
     private static void iniciarjogo(){
 
-        switch (save.svp){
 
-            case 0 :
             String negrito = "\u001B[1m";
         String reset = "\u001B[0m";
         String magenta = "\u001B[35m";
@@ -112,6 +110,9 @@ public class Main {
         String verde = "\u001B[32m";
         int progresso = 0;
 
+        switch (save.svp){
+
+            case 0 :
 
         System.out.println();
         System.out.println(negrito + vermelho + "|INICIALIZANDO PROTOCOLO...|" + reset);
