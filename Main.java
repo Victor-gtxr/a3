@@ -1,33 +1,210 @@
+
+import java.util.InputMismatchException;
 import java.util.Scanner;
-void main() {
 
-    System.out.println("CONFERENCIA FASES");
-    System.out.println("1. CONFERENCIA");
 
-    Scanner dados = new Scanner(System.in);
+public class Main {
+    private static Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) throws Exception {
 
-    String resposta = "";
-    boolean concluido = false;
-    System.out.println("\n" + "\n" + "\n"+
-            "\t import java.util.Scanner;\n" +
-            "\n" +
-            "\n" +
-            "\t public class Main {\n" +
-            "   \t public static void main(String[] args) {\n" +
-            "       \t Scanner dados = new Scanner(System.in);\n" +
-            "       \t System.out.println(\"\\t -- REGISTRO INICIO HISTORIA--\");\n" +
-            "\t System.out.println(''         '')" + "\n");
+        String negrito = "\u001B[1m";
+        String reset = "\u001B[0m";
 
-    //conferir entrada de texto string
-    System.out.println(" Dica: Complete o System.out.println(''         '') dizendo ao sistema ''Iniciar'' . \nDIGITE :");
-    while (concluido == false ) {
+        System.out.printf("==============================================================" );
 
-        resposta = dados.nextLine();
-        System.out.println("System.out.println(''" + resposta + "'');");
-        if (resposta.equalsIgnoreCase("iniciar")) {
-            concluido = true;
 
+        System.out.println("""
+                                                    
+       ________ _________ ________ __________ ____ ________________ 
+      |        |         |        |          |    |                |
+      |  o  o  | *  *  * |  |‾‾|  | :  :  :  | [] |   []  []  []   |
+      |  o  o  | *  *  * |  |  |  | :  :  :  | [] |   []  []  []   |
+      |  o  o  | *  *  * |  |  |  | :  :  :  | [] |   []  []  []   |
+      |  o  o  | *  *  * |  |__|  | :  :  :  | [] |   []  []  []   |
+      |________|_________|__|__|__|__________|____|________________|
+      |__|__|__|__|__|_ _|__|__|__|__|____|__|____|____|______|____|""");
+        System.out.println();
+
+        System.out.println("==============================================================\n");
+        System.out.println(negrito + "                           AK'IA       ");
+        System.out.println("                                                 ");
+        System.out.printf("==============================================================\n");
+        System.out.println();
+
+        //Variavel
+        int menu = 0;
+        int opcao;
+
+
+        while (true) {
+
+            try {
+                System.out.println(negrito + "===% MENU %===" + reset);
+
+                System.out.println("\n[1] Novo Jogo" +
+                        "\n[2] Carregar Jogo" +
+                        "\n[3] Sair" + reset);
+                System.out.print("\nEscolha: ");
+                menu = sc.nextInt();
+                sc.nextLine();
+                ClearConsole.limpar();
+                save.game();
+
+            } catch (InputMismatchException e) {
+                System.out.println("\nOpção inválida, digite novamente.\n");
+                sc.nextLine();
+                continue;
+            }
+
+            switch (menu) {
+                case 1:
+                    iniciarjogo();
+                    break;
+
+
+                case 2:
+                    System.out.println("Em breve...");
+                    System.exit(0);
+
+                case 3:
+                    while (true) {
+                        System.out.println(negrito + "\n$====$ || $====$\n" + reset);
+                        System.out.println("Deseja realemente sair?");
+                        System.out.println("[1] Não\n[2] Sim\n");
+                        System.out.print("Escolha: ");
+                        opcao = sc.nextInt();
+                        System.out.println();
+
+                        if (opcao == 2) {
+                            System.out.println("Até mais!");
+                            System.exit(0);
+
+                        } else if (opcao == 1) {
+                            System.out.println("Voltando ao menu...");
+                            System.out.println();
+                            break;
+
+                        } else {
+                            System.out.println("Opção inválida, digite novamente.");
+                        }
+
+                    }
+                    break;
+
+                default:
+                    System.out.println("\nOpção inválida, tente novamente.");
+                    System.out.println();
+            }
         }
-        //rodar proxima fase pos custcine
+    }
+
+    private static void iniciarjogo(){
+
+
+            String negrito = "\u001B[1m";
+        String reset = "\u001B[0m";
+        String magenta = "\u001B[35m";
+        String azul = "\u001B[36m";
+        String azulClaro = "\u001B[34m";
+        String vermelho = "\u001B[31m";
+        String verde = "\u001B[32m";
+        int progresso = 0;
+
+        switch (save.svp){
+
+            case 0 :
+
+        System.out.println();
+        System.out.println(negrito + vermelho + "|INICIALIZANDO PROTOCOLO...|" + reset);
+        System.out.println();
+
+
+        System.out.println( negrito + "[SISTEMA]\n" +
+                azul + "\nIDENTIFICAÇÃO: JIN\n" + reset +
+                magenta + "\nVocê é Jin, um contrabandista que sobrevive em uma sociedade devastada por uma catástrofe provocada pelo avanço da Inteligência Artificial.\n" + //
+                "\n" + //
+                "Após o colapso, a humanidade se dividiu entre aqueles que aderiram à tecnologia e aqueles que decidiram rejeitá-la. Recursos, territórios e oportunidades passaram a ser disputados entre os dois lados.\n" + //
+                "\n" + //
+                "Agora, Jin tem um objetivo, chegar ao núcleo onde reside a inteligência artificial responsável pela catástrofe e que continua alimentando o conflito.\n" + //
+                "\n" + //
+                "Para isso, será necessário aprender e aplicar conceitos em Java.\n" + reset);
+
+        System.out.println(magenta + "Durante uma operação de contrabando, você encontrou o Nexus, um dispositivo capaz de armazenar,\n" + //
+                "\n" + //
+                "interpretar e organizar conhecimentos. Desde então, ele se tornou seu principal recurso para\n" + //
+                "\n" + //
+                "compreender e interagir com tecnologias desconhecidas.\n" + reset);
+
+        System.out.println("\n" + negrito + azulClaro + "Sua jornada começa agora!\n" + reset);
+
+        System.out.print("[Aperte" + negrito + " ENTER " + reset + "para continuar]");
+        sc.nextLine();
+
+            case 1 :
+                save.game();
+        ClearConsole.limpar();
+        System.out.println();
+
+        System.out.println("=========================");
+        System.out.println(negrito + "          AK'IA");
+        System.out.println("=========================");
+        System.out.println("CAPITULO I - PROLÓGO");
+        System.out.println("Progresso: " + progresso + "/6");
+
+
+        System.out.println("\n[1]|Continuar " +
+                "\n[2] Fragmentos de Memórias" +
+                "\n[3] Sair" + reset);
+
+
+
+        System.out.println();
+        System.out.println();
+
+        System.out.println(vermelho + negrito + "[CAPITULO I - PRIMEIRO CONTATO]\n" + reset);
+        System.out.println(negrito + "[SISTEMA]\n" + verde + "\nLOCALIZAÇÃO IDENTIFICADA" + reset);
+        System.out.println(negrito + "\nLaboratório 01\n" + reset);
+
+        System.out.println(magenta + "Depois de atravessar uma região de instalações abandonadas, você finalmente encontra um laboratório que parece ter permanecido isolado desde o colapso.\n" + //
+                "\n" + //
+                "Diferentemente dos outros lugares por onde passou, este ainda mantém seus sistemas de segurança ativos.\n" + //
+                "\n" + //
+                "À sua frente, uma enorme porta metálica impede a entrada. O acesso está bloqueado e não há sinais de funcionamento manual.\n" + //
+                "\n" + //
+                "É hora de recorrer ao dispositivo que você encontrou anteriormente." + reset);
+
+        System.out.println(magenta + negrito + "\n- Você tenta acessar a porta." + reset);
+        System.out.println(vermelho + "\n- PORTA: ACESSO NEGADO" +  reset);
+
+        System.out.println();
+        System.out.println(negrito + "[SISTEMA]" +  reset);
+        System.out.println("* Orientação: Para burlar a segurança resolva 3 desafios.");
+        System.out.print("\n[Aperte" + negrito + " ENTER " + reset + "para continuar]");
+        sc.nextLine();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
